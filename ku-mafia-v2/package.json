@@ -1,0 +1,10 @@
+{
+  "name": "ku-mafia-v2",
+  "version": "2.0.0",
+  "private": true,
+  "description": "KU Mafia V2 - cinematic classroom Mafia game with QR joining, profiles, spectators, history and host controls",
+  "main": "server.js",
+  "scripts": {"start": "node server.js", "dev": "node --watch server.js"},
+  "engines": {"node": ">=20"},
+  "dependencies": {"express": "^4.21.2", "socket.io": "^4.8.1"}
+}

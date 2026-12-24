@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#10101b"><title>KU Mafia</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="ambient"></div>
+  <header class="topbar"><a class="brand" href="/">♠ KU <span>MAFIA</span></a><span class="topnote">CLASSROOM SOCIAL DEDUCTION</span></header>
+  <main id="app">
+    <section id="home" class="screen active">
+      <div class="hero"><div class="eyebrow">ONE CLASS · ONE ROOM · ONE WINNER</div><h1>Trust <em>no one.</em></h1><p>Join your classmates in a live game of Mafia. No app installation required.</p></div>
+      <div class="home-grid">
+        <form id="create-form" class="panel"><div class="panel-icon">♛</div><h2>Create a room</h2><p>For the host Smart TV dashboard.</p><label>Host display name</label><input id="host-name" maxlength="20" placeholder="Your name" value="Host"><button class="btn primary" type="submit">Create room <span>→</span></button></form>
+        <form id="join-form" class="panel"><div class="panel-icon">♟</div><h2>Join a room</h2><p>Enter the code shown on the classroom TV.</p><label>Room code</label><input id="join-code" maxlength="6" placeholder="e.g. K7M2PQ" class="code-input" required><label>Your name</label><input id="join-name" maxlength="20" placeholder="Your name" required><button class="btn secondary" type="submit">Join game <span>→</span></button></form>
+      </div>
+      <div class="footnote">Works in Safari, Chrome and modern Smart TV browsers.</div>
+    </section>
+
+    <section id="lobby" class="screen"><div class="section-head"><div><div class="eyebrow">ROOM LOBBY</div><h1>Waiting for <em>players.</em></h1></div><div class="room-code"><small>ROOM CODE</small><strong id="room-code">------</strong></div></div><div class="panel"><div class="row between"><h2>Players joined</h2><span class="pill" id="player-count">0 players</span></div><div id="player-grid" class="player-grid"></div><div id="host-settings" class="settings"><div><label>Mafia members</label><input id="mafia-count" type="number" min="1" max="15" value="2"></div><div><label>Night (seconds)</label><input id="night-seconds" type="number" min="20" max="120" value="45"></div><div><label>Discussion (seconds)</label><input id="discussion-seconds" type="number" min="30" max="300" value="90"></div><div><label>Voting (seconds)</label><input id="voting-seconds" type="number" min="15" max="120" value="30"></div><button id="save-settings" class="btn secondary">Save settings</button><button id="start-game" class="btn primary">Assign roles & start game →</button></div><p id="lobby-hint" class="muted">Share the room code with your classmates. The host can start when everyone has joined.</p></div></section>
+
+    <section id="game" class="screen"><div class="section-head"><div><div class="eyebrow" id="phase-kicker">LIVE GAME</div><h1 id="phase-title">Game <em>in progress.</em></h1></div><div class="room-code"><small>ROOM</small><strong id="game-room-code">------</strong></div></div><div class="game-layout"><div class="panel game-main"><div class="phase-banner" id="phase-banner"><div class="phase-symbol" id="phase-symbol">☾</div><div><small>CLASSROOM ANNOUNCEMENT</small><h2 id="announcement">Game started</h2></div></div><div class="stats"><div><small>ALIVE</small><strong id="alive-count">0</strong></div><div><small>TOTAL</small><strong id="total-count">0</strong></div><div><small>DAY</small><strong id="day-count">0</strong></div></div><div id="player-action" class="player-action"></div><div id="host-controls" class="host-controls hidden"><div class="eyebrow">HOST CONTROLS · TV</div><div class="control-grid"><button data-action="night" class="btn primary">Start night</button><button data-action="day" class="btn secondary">Start day / discussion</button><button data-action="voting" class="btn secondary">Start voting</button><button data-action="resolve-night" class="btn secondary">Resolve night</button><button data-action="resolve-voting" class="btn secondary">Resolve votes</button><button data-action="end-game" class="btn danger">End game</button></div></div></div><aside class="panel side-panel"><h2>Classroom players</h2><div id="game-player-list" class="game-player-list"></div><div id="host-role-note" class="muted small">Your role is private on your phone.</div></aside></div></section>
+
+    <section id="results" class="screen"><div class="results-card panel"><div class="eyebrow">GAME OVER</div><div class="trophy">♛</div><h1 id="winner-title">Victory</h1><p id="winner-message" class="muted"></p><h2>Final roles</h2><div id="role-results" class="role-results"></div><button id="back-home" class="btn primary">Back to home</button></div></section>
+  </main>
+  <div id="toast" class="toast"></div>
+  <script src="/socket.io/socket.io.js"></script><script src="/client.js"></script>
+</body></html>
